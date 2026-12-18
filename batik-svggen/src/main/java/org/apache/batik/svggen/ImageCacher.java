@@ -374,8 +374,9 @@ public abstract class ImageCacher implements SVGSyntax, ErrorConstants {
                 }
 
                 // Write data to file
-                OutputStream outputStream = new FileOutputStream(imageFile);
-                ((ByteArrayOutputStream) data).writeTo(outputStream);
+                try (OutputStream outputStream = new FileOutputStream(imageFile)) {
+                    ((ByteArrayOutputStream) data).writeTo(outputStream);
+                }
                 ((ByteArrayOutputStream) data).close();
             } catch(IOException e) {
                 throw new SVGGraphics2DIOException(ERR_WRITE+imageFile.getName());
@@ -388,5 +389,6 @@ public abstract class ImageCacher implements SVGSyntax, ErrorConstants {
     }
 
 }
+
 
 
