@@ -19,6 +19,7 @@
 package org.apache.batik.util;
 
 import java.util.HashMap;
+import java.util.Locale;
 import java.util.Map;
 
 /**
@@ -93,6 +94,6 @@ public class EncodingUtilities {
      * @return null if no mapping was found.
      */
     public static String javaEncoding(String encoding) {
-        return (String)ENCODINGS.get(encoding.toUpperCase());
+        return (String)ENCODINGS.get(encoding.toUpperCase(Locale.ROOT));
     }
 }
