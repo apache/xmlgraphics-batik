@@ -264,7 +264,7 @@ public abstract class PaintServer
         if (paintDef.getCssValueType() == CSSValue.CSS_PRIMITIVE_VALUE) {
             switch (paintDef.getPrimitiveType()) {
             case CSSPrimitiveValue.CSS_IDENT:
-                return null; // none
+                return convertIdentPaint(paintDef);
 
             case CSSPrimitiveValue.CSS_RGBCOLOR:
                 return convertColor(paintDef, opacity);
@@ -297,7 +297,7 @@ public abstract class PaintServer
                 v = paintDef.item(1);
                 switch (v.getPrimitiveType()) {
                 case CSSPrimitiveValue.CSS_IDENT:
-                    return null; // none
+                    return convertIdentPaint(v);
 
                 case CSSPrimitiveValue.CSS_RGBCOLOR:
                     if (paintDef.getLength() == 2) {
@@ -318,6 +318,21 @@ public abstract class PaintServer
                     ("Paint argument is not an appropriate CSS value");
             }
         }
+    }
+
+    /**
+     * Converts a Paint specified by the 'none' or 'transparent' keyword.
+     * Unlike 'none', 'transparent' is a color, so the element is still
+     * considered as painted, e.g. for 'pointer-events'.
+     *
+     * @param paintDef the paint definition
+     * @return a fully transparent color for 'transparent', null for 'none'
+     */
+    private static Paint convertIdentPaint(Value paintDef) {
+        if (CSS_TRANSPARENT_VALUE.equals(paintDef.getStringValue())) {
+            return new Color(0, 0, 0, 0);
+        }
+        return null;
     }
 
     /**

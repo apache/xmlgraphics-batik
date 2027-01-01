@@ -752,6 +752,13 @@ public interface SVGValueConstants extends ValueConstants {
     Value CURRENTCOLOR_VALUE =
         new StringValue(CSSPrimitiveValue.CSS_IDENT,
                         CSSConstants.CSS_CURRENTCOLOR_VALUE);
+
+    /**
+     * The 'transparent' keyword.
+     */
+    Value TRANSPARENT_VALUE =
+        new StringValue(CSSPrimitiveValue.CSS_IDENT,
+                        CSSConstants.CSS_TRANSPARENT_VALUE);
     
     /**
      * The 'end' keyword.
