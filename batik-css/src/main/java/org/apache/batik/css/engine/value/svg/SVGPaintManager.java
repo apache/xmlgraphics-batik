@@ -96,6 +96,10 @@ public class SVGPaintManager extends SVGColorManager {
                 (CSSConstants.CSS_NONE_VALUE)) {
                 return SVGValueConstants.NONE_VALUE;
             }
+            if (lu.getStringValue().equalsIgnoreCase
+                (CSSConstants.CSS_TRANSPARENT_VALUE)) {
+                return SVGValueConstants.TRANSPARENT_VALUE;
+            }
             // Fall through
         default:
             return super.createValue(lu, engine);
@@ -115,6 +119,11 @@ public class SVGPaintManager extends SVGColorManager {
             if (lu.getStringValue().equalsIgnoreCase
                 (CSSConstants.CSS_NONE_VALUE)) {
                 result.append(SVGValueConstants.NONE_VALUE);
+                return result;
+            }
+            if (lu.getStringValue().equalsIgnoreCase
+                (CSSConstants.CSS_TRANSPARENT_VALUE)) {
+                result.append(SVGValueConstants.TRANSPARENT_VALUE);
                 return result;
             }
         }
@@ -140,7 +149,8 @@ public class SVGPaintManager extends SVGColorManager {
                               int idx,
                               StyleMap sm,
                               Value value) {
-        if (value == SVGValueConstants.NONE_VALUE) {
+        if (value == SVGValueConstants.NONE_VALUE
+            || value == SVGValueConstants.TRANSPARENT_VALUE) {
             return value;
         }
         if (value.getCssValueType() == CSSValue.CSS_VALUE_LIST) {
@@ -148,7 +158,8 @@ public class SVGPaintManager extends SVGColorManager {
             Value v = lv.item(0);
             if (v.getPrimitiveType() == CSSPrimitiveValue.CSS_URI) {
                 v = lv.item(1);
-                if (v == SVGValueConstants.NONE_VALUE) {
+                if (v == SVGValueConstants.NONE_VALUE
+                    || v == SVGValueConstants.TRANSPARENT_VALUE) {
                     return value;
                 }
                 Value t = super.computeValue(elt, pseudo, engine, idx, sm, v);
